@@ -43,4 +43,8 @@ def test_divide():
     assert divide(8, 2) == 4
 
 def test_divide_decimal():
+    """
+    Vérifie que la division retourne un résultat décimal
+    lorsque le quotient n'est pas un entier.
+    """
     assert divide(5, 2) == 2.5
