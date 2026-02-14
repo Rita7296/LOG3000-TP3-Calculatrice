@@ -41,3 +41,6 @@ def test_divide():
     Vérifie que la division retourne le quotient correct.
     """
     assert divide(8, 2) == 4
+
+def test_divide_decimal():
+    assert divide(5, 2) == 2.5
