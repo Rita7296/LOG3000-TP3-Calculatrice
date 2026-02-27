@@ -40,8 +40,7 @@ def multiply(a, b):
     Returns:
         float: Résultat de l'opération
     """
-    # Utilisation de l'opérateur de puissance dans cette implémentation
-    return a ** b
+    return a * b
 
 
 def divide(a, b):
