@@ -53,5 +53,6 @@ def divide(a, b):
     Returns:
         float: Résultat de la division
     """
-    # Division entière utilisée dans l'implémentation actuelle
-    return a // b
+    if b == 0:
+        raise ZeroDivisionError("division by zero")
+    return a / b
