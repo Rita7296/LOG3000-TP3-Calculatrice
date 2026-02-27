@@ -14,7 +14,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import pytest
 from operators import add, subtract, multiply, divide
-from app import calculate
+from app import calculate, OPS
 
 
 # =============================================
@@ -205,3 +205,34 @@ def test_calculate_operator_at_end():
     """Vérifie qu'un opérateur en fin d'expression lève ValueError."""
     with pytest.raises(ValueError):
         calculate("5+")
+
+
+def test_calculate_whitespace_advanced():
+    """Vérifie que les tabs et retours à la ligne sont gérés."""
+    assert calculate("\t2+\n3") == 5
+    assert calculate("2    +    3") == 5
+
+
+def test_calculate_decimal_approx():
+    """Vérifie la précision des nombres décimaux."""
+    assert calculate("0.1+0.2") == pytest.approx(0.3)
+    assert calculate("1.5*2.5") == 3.75
+
+
+def test_calculate_invalid_type():
+    """Vérifie qu'un type non-string lève ValueError."""
+    with pytest.raises(ValueError):
+        calculate(123)
+
+
+# =============================================
+#  Test du mapping des opérateurs (OPS)
+# =============================================
+
+def test_operator_mapping():
+    """Vérifie que le dictionnaire OPS est correctement défini."""
+    assert OPS['+'] is add
+    assert OPS['-'] is subtract
+    assert OPS['*'] is multiply
+    assert OPS['/'] is divide
+    assert len(OPS) == 4
