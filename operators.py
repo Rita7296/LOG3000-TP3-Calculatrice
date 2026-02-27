@@ -27,8 +27,7 @@ def subtract(a, b):
     Returns:
         float: Résultat de la soustraction
     """
-    # Implémentation actuelle basée sur l'ordre inverse des opérandes
-    return b - a
+    return a - b
 
 
 def multiply(a, b):
