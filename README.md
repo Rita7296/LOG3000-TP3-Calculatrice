@@ -1,4 +1,5 @@
-# LOG3000 – TP3  
+# LOG3000 – TP3
+
 ## Calculatrice Web avec Flask
 
 ---
@@ -23,11 +24,11 @@ L’objectif final est de livrer une application fiable, documentée et validée
 
 ## 2. Équipe
 
-Équipe 38  
+Équipe 38
 
-- Rita Jaafri Hayani  
-- Nawal Benesrighe  
-- Hossam Moustafa  
+- Rita Jaafri Hayani
+- Nawal Benesrighe
+- Hossam Moustafa
 
 ---
 
@@ -71,6 +72,7 @@ git clone https://github.com/Rita7296/LOG3000-TP3-Calculatrice.git
 cd LOG3000-TP3-Calculatrice
 
 ```
+
 ### 2. (Recommandé) Créer un environnement virtuel
 
 ```bash
@@ -108,10 +110,10 @@ http://127.0.0.1:5000
 - Cliquer sur "="
 - Le résultat s’affiche dans le champ principal
 - Limitations actuelles :
-    - Une seule opération par expression
-    - Deux opérandes uniquement
-    - Opérateurs supportés : +, -, *, /
-    - Pas de gestion d’expressions complexes
+  - Une seule opération par expression
+  - Deux opérandes uniquement
+  - Opérateurs supportés : +, -, \*, /
+  - Pas de gestion d’expressions complexes
 
 ---
 
@@ -120,6 +122,7 @@ http://127.0.0.1:5000
 Les tests unitaires sont situés dans le dossier tests/.
 
 Pour exécuter les tests :
+
 ```bash
 pytest
 ```
@@ -155,3 +158,18 @@ Ce projet permet d’appliquer :
 - L’écriture de tests unitaires
 - La gestion des bogues via GitHub
 - La structuration d’un projet logiciel complet
+
+---
+
+## 11. Rapport final
+
+Le rapport final de ce projet (3 pages) a été rédigé conformément aux exigences du TP3.
+Il documente :
+
+- La mise en place du dépôt et la structure du projet
+- La documentation de la base de code
+- L'identification et la correction des bogues
+- Le workflow Git utilisé (issues, branches, pull requests)
+- Les leçons apprises et les bonnes pratiques appliquées
+
+**Note** : Le rapport final est remis séparément sur la plateforme de cours (StudiUM/Moodle).
