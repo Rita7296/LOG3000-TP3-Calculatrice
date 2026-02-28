@@ -1,76 +1,96 @@
+/*
+ * Styles de la calculatrice Flask
+ * 
+ * Palette de couleurs :
+ * - Fond page : gris clair (#f0f0f0) pour reposer les yeux
+ * - Calculatrice : gris foncé (#333) pour un look moderne
+ * - Boutons numériques : gris moyen (#666)
+ * - Boutons opérateurs : orange (#ff9500) pour les distinguer visuellement
+ * - Afficheur : noir (#222) avec texte blanc pour un bon contraste
+ */
+
+/* Configuration globale : centrage de la calculatrice au milieu de l'écran */
 body {
-   font-family: Arial, sans-serif;
-   background-color: #f0f0f0;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   height: 100vh;
-   margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
 }
 
+/* Conteneur principal : largeur max pour responsive et ombre pour profondeur */
 .calculator {
-   width: 100%;
-   max-width: 600px;
-   background-color: #333;
-   padding: 30px;
-   border-radius: 15px;
-   box-shadow: 0px 0px 15px 0px #000;
-   text-align: center;
+  width: 100%;
+  max-width: 600px;
+  background-color: #333;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 0px 15px 0px #000;
+  text-align: center;
 }
 
+/* Titre : blanc pour contraste sur fond sombre */
 h1 {
-   color: #fff;
-   margin-bottom: 20px;
-   font-size: 36px;
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 36px;
 }
 
+/* Afficheur : police grande pour lisibilité, aligné à droite comme une vraie calculatrice */
 #display {
-   width: 100%;
-   height: 80px;
-   font-size: 36px;
-   text-align: right;
-   padding: 15px;
-   margin-bottom: 20px;
-   border-radius: 10px;
-   border: none;
-   background-color: #222;
-   color: #fff;
+  width: 100%;
+  height: 80px;
+  font-size: 36px;
+  text-align: right;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: none;
+  background-color: #222;
+  color: #fff;
 }
 
+/* Grille de boutons : 4 colonnes pour disposition classique de calculatrice */
 .buttons {
-   display: grid;
-   grid-template-columns: repeat(4, 1fr);
-   gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
 }
 
+/* Style de base des boutons : taille tactile suffisante et transitions douces */
 .btn {
-   width: 100%;
-   padding: 30px;
-   font-size: 24px;
-   border: none;
-   border-radius: 10px;
-   background-color: #666;
-   color: #fff;
-   cursor: pointer;
-   transition: background-color 0.2s;
+  width: 100%;
+  padding: 30px;
+  font-size: 24px;
+  border: none;
+  border-radius: 10px;
+  background-color: #666;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
+/* Effet hover : assombrissement subtil pour feedback visuel */
 .btn:hover {
-   background-color: #555;
+  background-color: #555;
 }
 
+/* Boutons opérateurs : orange pour différenciation claire des chiffres */
 .operator {
-   background-color: #ff9500;
+  background-color: #ff9500;
 }
 
 .operator:hover {
-   background-color: #e68a00;
+  background-color: #e68a00;
 }
 
+/* Effet active : feedback immédiat lors du clic */
 .btn:active {
-   background-color: #444;
+  background-color: #444;
 }
 
 .operator:active {
-   background-color: #cc7a00;
+  background-color: #cc7a00;
 }

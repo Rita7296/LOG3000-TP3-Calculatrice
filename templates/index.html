@@ -1,18 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Métadonnées et configuration de la page -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flask Calculator</title>
+    <!-- Lien vers la feuille de style gérée par Flask via url_for -->
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
   <body>
+    <!-- Conteneur principal de la calculatrice -->
     <div class="calculator">
       <h1>Flask Calculator</h1>
+
+      <!-- Formulaire POST pour envoyer l'expression au serveur Flask -->
       <form method="POST">
+        <!-- Champ d'affichage : readonly car la saisie se fait via les boutons -->
+        <!-- La valeur {{ result }} est injectée par Flask après calcul -->
         <input
           type="text"
           name="display"
@@ -21,6 +28,8 @@
           readonly
         />
 
+        <!-- Grille de boutons : disposition 4 colonnes via CSS Grid -->
+        <!-- Première rangée : chiffres 1-3 et opérateur + -->
         <div class="buttons">
           <button type="button" class="btn" onclick="appendToDisplay('1')">
             1
@@ -39,6 +48,7 @@
             +
           </button>
 
+          <!-- Deuxième rangée : chiffres 4-6 et opérateur - -->
           <button type="button" class="btn" onclick="appendToDisplay('4')">
             4
           </button>
@@ -56,6 +66,7 @@
             -
           </button>
 
+          <!-- Troisième rangée : chiffres 7-9 et opérateur * -->
           <button type="button" class="btn" onclick="appendToDisplay('7')">
             7
           </button>
@@ -73,10 +84,13 @@
             *
           </button>
 
+          <!-- Quatrième rangée : 0, Clear, Égal (submit) et opérateur / -->
           <button type="button" class="btn" onclick="appendToDisplay('0')">
             0
           </button>
+          <!-- Bouton C : efface le contenu de l'afficheur -->
           <button type="button" class="btn" onclick="clearDisplay()">C</button>
+          <!-- Bouton = : type submit pour envoyer le formulaire au serveur -->
           <button type="submit" class="btn operator">=</button>
           <button
             type="button"
@@ -89,12 +103,25 @@
       </form>
     </div>
 
+    <!-- 
+      Scripts JavaScript pour l'interaction côté client.
+      Ces fonctions permettent de construire l'expression avant envoi au serveur.
+      Le calcul réel est effectué côté serveur (Flask) pour garantir la cohérence.
+    -->
     <script>
+      /**
+       * Ajoute un caractère (chiffre ou opérateur) à l'afficheur.
+       * @param {string} value - Caractère à ajouter
+       */
       function appendToDisplay(value) {
         const display = document.getElementById("display");
         display.value += value;
       }
 
+      /**
+       * Efface le contenu de l'afficheur.
+       * Appelé par le bouton "C" pour réinitialiser la saisie.
+       */
       function clearDisplay() {
         document.getElementById("display").value = "";
       }
